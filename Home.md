@@ -1,8 +1,9 @@
 - [[InputCandy:Simple]]
 
-- [[InputCandy:Advanced global.INPUTCANDY Class Reference]]
 - [[InputCandy:Advanced Overview]]
+- [[InputCandy:Advanced How To Use]]
 - [[ICUI and how it works]]
+- [[InputCandy:Advanced global.INPUTCANDY Class Reference]]
 
 Advanced Documentation
 
