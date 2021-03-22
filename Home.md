@@ -1,4 +1,4 @@
 * [[InputCandy:Simple]]
-* [[InputCandy:Advanced Classes Reference]]
+* [[InputCandy:Advanced Class Reference]]
 * [[ICUI and how it works]]
 
