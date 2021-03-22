@@ -9,7 +9,7 @@
 - [[ICUI and how it works]]
 - [[InputCandy:Advanced global.INPUTCANDY Class Reference]]
 
-## Advanced Documentation
+## Deep Dive
 
 You only need to read this if you want to know more about the deeper inner workings of InputCandy. 
 
