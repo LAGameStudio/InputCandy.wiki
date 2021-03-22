@@ -1,10 +1,5 @@
 A complete developers reference to the internal functions of InputCandy.  These functions are invoked within the master global.INPUTCANDY interface class, or are used in lists or for defining things like actions and bindings.
 
-## Special values
-
-- ``none`` maps to _noone_ and indicates "null" or "nothing" or "unset value"
-- ``player_index`` refers to the index in __INPUTCANDY.players but ``player_number`` refers to a player by 1,2,3,4,... etc
-
 ## Basic Classes
 
 ### ICDevice
