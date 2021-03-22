@@ -1,1 +1,4 @@
-Welcome to the InputCandy wiki!
+* [[InputCandy "Simple"]]
+* [[InputCandy "Advanced" Classes Reference]]
+* [[ICUI and how it works]]
+
