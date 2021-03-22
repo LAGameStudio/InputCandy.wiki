@@ -4,9 +4,8 @@
 
 ## Advanced Mode
 
-- [[InputCandy:Advanced Overview]]
-- [[InputCandy:Advanced How To Use]]
-- [[ICUI and how it works]]
+- [[InputCandy:Advanced Quickstart]] Start here to begin implementing InputCandy in your game.
+- [[ICUI and how it works]]  Learn more about the ICUI features and how it was written.
 - [[InputCandy:Advanced global.INPUTCANDY Class Reference]]
 
 ## Deep Dive
