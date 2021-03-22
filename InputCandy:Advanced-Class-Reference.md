@@ -203,3 +203,4 @@ This class contains a summary of platform specific information for the active ho
 
 ## Main Classes
 
+See [[InputCandy:Advanced global.INPUTCANDY]]
