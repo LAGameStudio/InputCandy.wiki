@@ -1,6 +1,6 @@
 The complete reference to the private class __ICI attached to __INPUTCANDY.internal, these methods and properties are created when the function New_InputCandy_Private() is invoked.
 
-These functions are considered "private" because they do not need to be accessed directly to use InputCandy.
+These functions are considered "private" because they do not need to be accessed directly to use InputCandy.  Please note that you are able to access these functions by calling them with the prefix "__ICI.<method-name>"
 
 |Method|Description|
 |------|-----------|
