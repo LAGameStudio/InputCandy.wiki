@@ -52,13 +52,13 @@ Populates the list __INPUTCANDY.devices and holds information about the device. 
 | Property | Default | Description |
 |----------|---------|-------------|
 | signals  | empty array | An array containing detected ICButtonStates that is updated each frame. |
-| buttons  | empty array | Contains an array of buttonstates from 0...button_count for a given ICDevice |
-| hats | empty array | Contains an array of hat states from 0...hat_count for a given ICDevice; note that the values here are integer bitvectors matching the specification provided by GMS |
-| axis | empty array | Contains an array of axis states from 0...axis_count for a given ICDevice; note that the values here are decimal values |
-| LH | AXIS_NO_VALUE | Contains the value of the Left Horizontal (lh_axis) |
-| LV | AXIS_NO_VALUE | Contains the value of the Left Vertical (lv_axis) |
-| RH | AXIS_NO_VALUE | Contains the value of the Right Horizontal (rh_axis) |
-| RV | AXIS_NO_VALUE | Contains the value of the Right Vertical (rv_axis) |
+| buttons  | empty array | An array of buttonstates from 0...button_count for a given ICDevice |
+| hats | empty array | An array of hat states from 0...hat_count for a given ICDevice; note that the values here are integer bitvectors matching the specification provided by GMS |
+| axis | empty array | An array of axis states from 0...axis_count for a given ICDevice; note that the values here are decimal values |
+| LH | AXIS_NO_VALUE | Value of the Left Horizontal (lh_axis) |
+| LV | AXIS_NO_VALUE | Value of the Left Vertical (lv_axis) |
+| RH | AXIS_NO_VALUE | Value of the Right Horizontal (rh_axis) |
+| RV | AXIS_NO_VALUE | Value of the Right Vertical (rv_axis) |
 | slot_id | none | Contains a duplicate of the ICDevice slot for up-referencing to the ICDevice table __INPUTCANDY.devices slot values |
 
 |Method|Description|
