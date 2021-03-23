@@ -56,161 +56,259 @@ A breakdown of the options in IC_Action_ext( n, g, gp, gpcombo, kb, kcombo, m, m
 
 
 
-Where to find IC codes?  See them in the signals array __INPUTCANDY.signals:
+Where to find IC codes?  See them in the signals array __INPUTCANDY.signals, found in [InputCandy.gml](https://github.com/LAGameStudio/InputCandy/blob/trunk/scripts/InputCandy/InputCandy.gml)
 
 ```c++
+/*
+ Button signals
+ I'm from the US so it's US-based, but provides AZERTY and QWERTZ alternative names to rectify this.
+ Call it by the QWERTY name
+ */
+#macro IC_none 0
+#macro IC_anykey 1
+#macro IC_left 2		// Not directly tied to a key, this maps specially to indicate "left" similar to InputCandySimple see below
+#macro IC_right	3		// Not directly tied to a key, this maps specially to indicate "left" similar to InputCandySimple see below
+#macro IC_up 4			// Not directly tied to a key, this maps specially to indicate "left" similar to InputCandySimple see below
+#macro IC_down 5			// Not directly tied to a key, this maps specially to indicate "left" similar to InputCandySimple see below
+#macro IC_A 6
+#macro IC_B 7
+#macro IC_AandB 8
+#macro IC_X 9
+#macro IC_Y 10
+#macro IC_XandY 11
+#macro IC_start 12
+#macro IC_back_select 13
+#macro IC_Ltrigger 14
+#macro IC_Rtrigger 15
+#macro IC_Lshoulder 16
+#macro IC_Rshoulder 17
+#macro IC_Lstick 18
+#macro IC_Rstick 19
+#macro IC_padu 20
+#macro IC_padd 21
+#macro IC_padl 22
+#macro IC_padr 23
+#macro IC_mouse_left 24
+#macro IC_mouse_right 25
+#macro IC_mouse_middle 26
+#macro IC_mouse_scrollup 27
+#macro IC_mouse_scrolldown 28
+#macro IC_key_arrow_L 29
+#macro IC_key_arrow_R 30
+#macro IC_key_arrow_U 31
+#macro IC_key_arrow_D 32
+#macro IC_backspace 33
+#macro IC_any_alt 34
+#macro IC_any_shift 35
+#macro IC_any_control 36
+#macro IC_lalt 37
+#macro IC_ralt 38
+#macro IC_lctrl 39
+#macro IC_rctrl 40
+#macro IC_lshift 41
+#macro IC_rshift 42
+#macro IC_tab 43
+#macro IC_pause 44
+#macro IC_print 45
+#macro IC_pgup 46
+#macro IC_pgdn 47
+#macro IC_home 48
+#macro IC_end 49
+#macro IC_insert 50
+#macro IC_delete 51
+#macro IC_numpad0 52
+#macro IC_numpad1 53
+#macro IC_numpad2 54
+#macro IC_numpad3 55
+#macro IC_numpad4 56
+#macro IC_numpad5 57
+#macro IC_numpad6 58
+#macro IC_numpad7 59
+#macro IC_numpad8 60
+#macro IC_numpad9 61
+#macro IC_numpad_multiply 62 /* numpad * */
+#macro IC_numpad_divide 63  /* numpad / */
+#macro IC_numpad_subtract 64 /* numpad - */
+#macro IC_numpad_add 65 /* numpad + */
+#macro IC_numpad_decimal 66 /* numpad . */
+#macro IC_f1 67
+#macro IC_f2 68
+#macro IC_f3 69
+#macro IC_f4 70
+#macro IC_f5 71
+#macro IC_f6 72
+#macro IC_f7 73
+#macro IC_f8 74
+#macro IC_f9 75
+#macro IC_f10 76
+#macro IC_f11 77
+#macro IC_f12 78
+#macro IC_key_A 79
+#macro IC_key_B 80
+#macro IC_key_C 81
+#macro IC_key_D 82
+#macro IC_key_E 83
+#macro IC_key_F 84
+#macro IC_key_G 85
+#macro IC_key_H 86
+#macro IC_key_I 87
+#macro IC_key_J 88
+#macro IC_key_K 89
+#macro IC_key_L 90
+#macro IC_key_M 91
+#macro IC_key_N 92
+#macro IC_key_O 93
+#macro IC_key_P 94
+#macro IC_key_Q 95
+#macro IC_key_R 96
+#macro IC_key_S 97
+#macro IC_key_T 98
+#macro IC_key_U 99
+#macro IC_key_V 100
+#macro IC_key_W 101
+#macro IC_key_X 102
+#macro IC_key_Y 103
+#macro IC_key_Z 104
+#macro IC_key_0 105
+#macro IC_key_1 106
+#macro IC_key_2 107
+#macro IC_key_3 108
+#macro IC_key_4 109
+#macro IC_key_5 110
+#macro IC_key_6 111
+#macro IC_key_7 112
+#macro IC_key_8 113
+#macro IC_key_9 114
+#macro IC_key_backtick 115
+#macro IC_key_comma 116
+#macro IC_key_period 117
+#macro IC_key_slash 118
+#macro IC_key_backslash 119
+#macro IC_key_minus 120
+#macro IC_key_equals 121
+#macro IC_key_lbracket 122
+#macro IC_key_rbracket 123
+#macro IC_key_semi 124
+#macro IC_key_apostrophe 125
+#macro IC_enter 126
+#macro IC_space 127
+#macro IC_key_escape 128
+#macro IC_hat0_U 129
+#macro IC_hat0_D 130
+#macro IC_hat0_L 131
+#macro IC_hat0_R 132
+#macro IC_hat1_U 133
+#macro IC_hat1_D 134
+#macro IC_hat1_L 135
+#macro IC_hat1_R 136
+#macro IC_hat2_U 137
+#macro IC_hat2_D 138
+#macro IC_hat2_L 139
+#macro IC_hat2_R 140
+#macro IC_hat3_U 141
+#macro IC_hat3_D 142
+#macro IC_hat3_L 143
+#macro IC_hat3_R 144
+#macro IC_hat4_U 145
+#macro IC_hat4_D 146
+#macro IC_hat4_L 147
+#macro IC_hat4_R 148
 
-__INPUTCANDY.signals = [
- {	index:0,    code: IC_none,		     name: "None",  deviceType: ICDeviceType_any },
- {	index:1,    code: IC_anykey,	     name: "Any",   deviceType: ICDeviceType_any },
- {	index:2,    code: IC_left=0,	     name: "Left",  deviceType: ICDeviceType_any },
- {	index:3,    code: IC_right,		     name: "Right", deviceType: ICDeviceType_any },
- {	index:4,    code: IC_up,		     name: "Up",    deviceType: ICDeviceType_any },
- {	index:5,    code: IC_down,		     name: "Down",  deviceType: ICDeviceType_any },
- {	index:6,    code: IC_A,			     name: "A",              deviceType: ICDeviceType_gamepad, deviceCode: gp_face1 }, //__FIRST_GAMEPAD_SIGNAL
- {	index:7,    code: IC_B,			     name: "B",              deviceType: ICDeviceType_gamepad, deviceCode: gp_face2 },
- {	index:8,    code: IC_AandB,		     name: "AandB",          deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:9,    code: IC_X,			     name: "X",              deviceType: ICDeviceType_gamepad, deviceCode: gp_face3 },
- {	index:10,   code: IC_Y,			     name: "Y",              deviceType: ICDeviceType_gamepad, deviceCode: gp_face4 },
- {	index:11,   code: IC_XandY,		     name: "XandY",          deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:12,   code: IC_start,		     name: "Start",          deviceType: ICDeviceType_gamepad, deviceCode: gp_start },
- {	index:13,   code: IC_back_select,    name: "Back/Select", deviceType: ICDeviceType_gamepad, deviceCode: gp_select },
- {	index:14,   code: IC_Ltrigger,	     name: "Left Trigger",   deviceType: ICDeviceType_gamepad, deviceCode: gp_shoulderlb },
- {	index:15,   code: IC_Rtrigger,	     name: "Right Trigger",  deviceType: ICDeviceType_gamepad, deviceCode: gp_shoulderrb },
- {	index:16,   code: IC_Lshoulder,	     name: "Left Shoulder",  deviceType: ICDeviceType_gamepad, deviceCode: gp_shoulderl },
- {	index:17,   code: IC_Rshoulder,	     name: "Right Shoulder", deviceType: ICDeviceType_gamepad, deviceCode: gp_shoulderr },
- {	index:18,   code: IC_Lstick,	     name: "Left Stick",     deviceType: ICDeviceType_gamepad, deviceCode: gp_stickl },
- {	index:19,   code: IC_Rstick,	     name: "Right Stick",    deviceType: ICDeviceType_gamepad, deviceCode: gp_stickr },
- {	index:20,   code: IC_padu,		     name: "Pad Up",         deviceType: ICDeviceType_gamepad, deviceCode: gp_padu },
- {	index:21,   code: IC_padd,		     name: "Pad Down",       deviceType: ICDeviceType_gamepad, deviceCode: gp_padd },
- {	index:22,   code: IC_padl,		     name: "Pad Left",       deviceType: ICDeviceType_gamepad, deviceCode: gp_padl },
- {	index:23,   code: IC_padr,		     name: "Pad Right",      deviceType: ICDeviceType_gamepad, deviceCode: gp_padr },
- {  index:24,   code: IC_mouse_left,     name: "LMB",            deviceType: ICDeviceType_mouse }, //__FIRST_MOUSE_SIGNAL
- {  index:25,   code: IC_mouse_right,	 name: "RMB",            deviceType: ICDeviceType_mouse },
- {  index:26,   code: IC_mouse_middle,	 name: "MMB",            deviceType: ICDeviceType_mouse },
- {  index:27,   code: IC_mouse_scrollup, name: "Scroll Up",      deviceType: ICDeviceType_mouse },
- {  index:28,   code: IC_mouse_scrolldown,  name: "Scroll Down", deviceType: ICDeviceType_mouse },
- {	index:29,   code: IC_key_arrow_L,	 name: "Left Arrow",     azerty_name: "Left Arrow",  qwertz_name:"Left Arrow",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_left },
- {	index:30,   code: IC_key_arrow_R,	 name: "Right Arrow",    azerty_name: "Right Arrow", qwertz_name:"Right Arrow", deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_right  },
- {	index:31,   code: IC_key_arrow_U,	 name: "Up Arrow",       azerty_name: "Up Arrow",    qwertz_name:"Up Arrow",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_up },
- {	index:32,   code: IC_key_arrow_D,	 name: "Down Arrow",     azerty_name: "Down Arrow",  qwertz_name:"Down Arrow",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_down },
- {  index:33,   code: IC_backspace,      name: "BKSP",    azerty_name: "BKSP",    qwertz_name: "BKSP",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_backspace },
- {	index:34,   code: IC_any_alt,		 name: "ALT",     azerty_name: "ALT",     qwertz_name: "ALT",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_alt  },
- {	index:35,   code: IC_any_shift,		 name: "SHIFT",   azerty_name: "SHIFT",   qwertz_name: "SHIFT",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_shift },
- {	index:36,   code: IC_any_control,	 name: "CTRL",    azerty_name: "CTRL",    qwertz_name: "CTRL",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_control },
- {	index:37,   code: IC_lalt,			 name: "L-Alt",   azerty_name: "L-Alt",   qwertz_name: "L-Alt",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_lalt },
- {	index:38,   code: IC_ralt,			 name: "R-Alt",   azerty_name: "R-Alt",   qwertz_name: "AltGr",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_ralt },
- {	index:39,   code: IC_lctrl,			 name: "L-CTRL",  azerty_name: "L-CTRL",  qwertz_name: "L-CTRL",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_lcontrol },
- {	index:40,   code: IC_rctrl,			 name: "R-CTRL",  azerty_name: "R-CTRL",  qwertz_name: "R-CTRL",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_rcontrol },
- {	index:41,   code: IC_lshift,		 name: "L-SHIFT", azerty_name: "L-SHIFT", qwertz_name: "L-SHIFT", deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_lshift },
- {	index:42,   code: IC_rshift,		 name: "R-SHIFT", azerty_name: "R-SHIFT", qwertz_name: "R-SHIFT", deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck_direct, keycode: vk_rshift },
- {	index:43,   code: IC_tab,			 name: "TAB",     azerty_name: "TAB",     qwertz_name: "TAB",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_tab },
- {	index:44,   code: IC_pause,			 name: "Pause",   azerty_name: "Pause",   qwertz_name: "Pause",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_pause },
- {	index:45,   code: IC_print,			 name: "PrnScr",  azerty_name: "PrnScr",  qwertz_name: "PrnScr",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_printscreen },
- {	index:46,   code: IC_pgup,			 name: "PGUP",    azerty_name: "PGUP",    qwertz_name: "PGUP",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_pageup },
- {	index:47,   code: IC_pgdn,			 name: "PGDN",    azerty_name: "PGDN",    qwertz_name: "PGDN",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_pagedown },
- {	index:48,   code: IC_home,			 name: "HOME",    azerty_name: "HOME",    qwertz_name: "HOME",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_home },
- {	index:49,   code: IC_end,			 name: "END",     azerty_name: "END",     qwertz_name: "END",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_end },
- {	index:50,   code: IC_insert,		 name: "INS",     azerty_name: "INS",     qwertz_name: "INS",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_insert },
- {	index:51,   code: IC_delete,		 name: "DEL",     azerty_name: "DEL",     qwertz_name: "DEL",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_delete },
- {	index:52,   code: IC_numpad0,		 name: "Num-0",   azerty_name: "Num-0",   qwertz_name: "Num-0",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad0 },
- {	index:53,   code: IC_numpad1,		 name: "Num-1",   azerty_name: "Num-1",   qwertz_name: "Num-1",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad1 },
- {	index:54,   code: IC_numpad2,		 name: "Num-2",   azerty_name: "Num-2",   qwertz_name: "Num-2",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad2 },
- {	index:55,   code: IC_numpad3,		 name: "Num-3",   azerty_name: "Num-3",   qwertz_name: "Num-3",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad3 },
- {	index:56,   code: IC_numpad4,		 name: "Num-4",   azerty_name: "Num-4",   qwertz_name: "Num-4",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad4 },
- {	index:57,   code: IC_numpad5,		 name: "Num-5",   azerty_name: "Num-5",   qwertz_name: "Num-5",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad5 },
- {	index:58,   code: IC_numpad6,		 name: "Num-6",   azerty_name: "Num-6",   qwertz_name: "Num-6",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad6 },
- {	index:59,   code: IC_numpad7,		 name: "Num-7",   azerty_name: "Num-7",   qwertz_name: "Num-7",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad7 },
- {	index:60,   code: IC_numpad8,		 name: "Num-8",   azerty_name: "Num-8",   qwertz_name: "Num-8",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad8 },
- {	index:61,   code: IC_numpad9,		 name: "Num-9",   azerty_name: "Num-9",   qwertz_name: "Num-9",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_numpad9 },
- {	index:62,   code: IC_numpad_multiply,name: "Num *",   azerty_name: "Num *",   qwertz_name: "Num *",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_multiply },
- {	index:63,   code: IC_numpad_divide,  name: "Num /",   azerty_name: "Num /",   qwertz_name: "Num /",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_divide },
- {	index:64,   code: IC_numpad_subtract,name: "Num -",   azerty_name: "Num -",   qwertz_name: "Num -",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_subtract },
- {	index:65,   code: IC_numpad_add,     name: "Num +",   azerty_name: "Num +",   qwertz_name: "Num +",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_add },
- {	index:66,   code: IC_numpad_decimal, name: "Num .",   azerty_name: "Num .",   qwertz_name: "Num .",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_decimal },
- {	index:67,   code: IC_f1,		     name: "F1",      azerty_name: "F1",      qwertz_name: "F1",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f1 },
- {	index:68,   code: IC_f2,		     name: "F2",      azerty_name: "F2",      qwertz_name: "F2",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f2 },
- {	index:69,   code: IC_f3,		     name: "F3",      azerty_name: "F3",      qwertz_name: "F3",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f3 },
- {	index:70,   code: IC_f4,		     name: "F4",      azerty_name: "F4",      qwertz_name: "F4",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f4 },
- {	index:71,   code: IC_f5,		     name: "F5",      azerty_name: "F5",      qwertz_name: "F5",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f5 },
- {	index:72,   code: IC_f6,		     name: "F6",      azerty_name: "F6",      qwertz_name: "F6",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f6 },
- {	index:73,   code: IC_f7,		     name: "F7",      azerty_name: "F7",      qwertz_name: "F7",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f7 },
- {	index:74,   code: IC_f8,		     name: "F8",      azerty_name: "F8",      qwertz_name: "F8",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f8 },
- {	index:75,   code: IC_f9,		     name: "F9",      azerty_name: "F9",      qwertz_name: "F9",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f9 },
- {	index:76,   code: IC_f10,		     name: "F10",     azerty_name: "F10",     qwertz_name: "F10",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f10 },
- {	index:77,   code: IC_f11,		     name: "F11",     azerty_name: "F11",     qwertz_name: "F11",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f11 },
- {	index:78,   code: IC_f12,		     name: "F12",     azerty_name: "F12",     qwertz_name: "F12",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_f12 },
- {	index:79,   code: IC_key_A,		     name: "Key A",   azerty_name: "Key Q",   qwertz_name: "Key A",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "A" },
- {	index:80,   code: IC_key_B,		     name: "Key B",   azerty_name: "Key B",   qwertz_name: "Key B",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "B" },
- {	index:81,   code: IC_key_C,		     name: "Key C",   azerty_name: "Key C",   qwertz_name: "Key C",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "C" },
- {	index:82,   code: IC_key_D,		     name: "Key D",   azerty_name: "Key D",   qwertz_name: "Key D",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "D" },
- {	index:83,   code: IC_key_E,		     name: "Key E",   azerty_name: "Key E",   qwertz_name: "Key E",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "E" },
- {	index:84,   code: IC_key_F,		     name: "Key F",   azerty_name: "Key F",   qwertz_name: "Key F",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "F" },
- {	index:85,   code: IC_key_G,		     name: "Key G",   azerty_name: "Key G",   qwertz_name: "Key G",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "G" },
- {	index:86,   code: IC_key_H,		     name: "Key H",   azerty_name: "Key H",   qwertz_name: "Key H",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "H" },
- {	index:87,   code: IC_key_I,		     name: "Key I",   azerty_name: "Key I",   qwertz_name: "Key I",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "I" },
- {	index:88,   code: IC_key_J,		     name: "Key J",   azerty_name: "Key J",   qwertz_name: "Key J",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "J" },
- {	index:89,   code: IC_key_K,		     name: "Key K",   azerty_name: "Key K",   qwertz_name: "Key K",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "K" },
- {	index:90,   code: IC_key_L,		     name: "Key L",   azerty_name: "Key L",   qwertz_name: "Key L",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "L" },
- {	index:91,   code: IC_key_M,		     name: "Key M",   azerty_name: "Key M",   qwertz_name: "Key M",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "M" },
- {	index:92,   code: IC_key_N,		     name: "Key N",   azerty_name: "Key N",   qwertz_name: "Key N",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "N" },
- {	index:93,   code: IC_key_O,		     name: "Key O",   azerty_name: "Key O",   qwertz_name: "Key O",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "O" },
- {	index:94,   code: IC_key_P,		     name: "Key P",   azerty_name: "Key P",   qwertz_name: "Key P",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "P" },
- {	index:95,   code: IC_key_Q,		     name: "Key Q",   azerty_name: "Key A",   qwertz_name: "Key Q",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "Q" },
- {	index:96,   code: IC_key_R,		     name: "Key R",   azerty_name: "Key R",   qwertz_name: "Key R",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "R" },
- {	index:97,   code: IC_key_S,		     name: "Key S",   azerty_name: "Key S",   qwertz_name: "Key S",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "S" },
- {	index:98,   code: IC_key_T,		     name: "Key T",   azerty_name: "Key R",   qwertz_name: "Key T",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "T" },
- {	index:99,   code: IC_key_U,		     name: "Key U",   azerty_name: "Key U",   qwertz_name: "Key Y",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "U" },
- {	index:100,  code: IC_key_V,		     name: "Key V",   azerty_name: "Key V",   qwertz_name: "Key V",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "V" },
- {	index:101,  code: IC_key_W,		     name: "Key W",   azerty_name: "Key Z",   qwertz_name: "Key W",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "W" },
- {	index:102,  code: IC_key_X,		     name: "Key X",   azerty_name: "Key X",   qwertz_name: "Key X",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "X" },
- {	index:103,  code: IC_key_Y,		     name: "Key Y",   azerty_name: "Key Y",   qwertz_name: "Key Z",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "Y" },
- {	index:104,  code: IC_key_Z,		     name: "Key Z",   azerty_name: "Key W",   qwertz_name: "Key Y",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "Z" },
- {	index:105,  code: IC_key_0,		     name: "Key 0",   azerty_name: "Key 0",   qwertz_name: "Key 0",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "0" },
- {	index:106,  code: IC_key_1,		     name: "Key 1",   azerty_name: "Key 1",   qwertz_name: "Key 1",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "1" },
- {	index:107,  code: IC_key_2,		     name: "Key 2",   azerty_name: "Key 2",   qwertz_name: "Key 2",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "2" },
- {	index:108,  code: IC_key_3,		     name: "Key 3",   azerty_name: "Key 3",   qwertz_name: "Key 3",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "3" },
- {	index:109,  code: IC_key_4,		     name: "Key 4",   azerty_name: "Key 4",   qwertz_name: "Key 4",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "4" },
- {	index:110,  code: IC_key_5,		     name: "Key 5",   azerty_name: "Key 5",   qwertz_name: "Key 5",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "5" },
- {	index:111,  code: IC_key_6,		     name: "Key 6",   azerty_name: "Key 6",   qwertz_name: "Key 6",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "6" },
- {	index:112,  code: IC_key_7,		     name: "Key 7",   azerty_name: "Key 7",   qwertz_name: "Key 7",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "7" },
- {	index:113,  code: IC_key_8,		     name: "Key 8",   azerty_name: "Key 8",   qwertz_name: "Key 8",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "8" },
- {	index:114,  code: IC_key_9,		     name: "Key 9",   azerty_name: "Key 9",   qwertz_name: "Key 9",   deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_ord, keychar: "9" },
- {	index:115,  code: IC_key_backtick,	 name: "Backtick",      azerty_name: "Backtick",      qwertz_name:"Backtick",      deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "`" , shifted: "~" },
- {	index:116,  code: IC_key_comma,		 name: "Comma",         azerty_name: "Comma",         qwertz_name:"Comma",         deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "," , shifted: "<" },
- {	index:117,  code: IC_key_period,	 name: "Period",        azerty_name: "Period",        qwertz_name:"Period",        deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "." , shifted: ">" },
- {	index:118,  code: IC_key_slash,		 name: "Slash",         azerty_name: "Slash",         qwertz_name:"Slash",         deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "/" , shifted: "?" },
- {	index:119,  code: IC_key_backslash,  name: "Backslash",     azerty_name: "Backslash",     qwertz_name:"Backslash",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "\\", shifted: "|" },
- {	index:120,  code: IC_key_minus,		 name: "Minus",         azerty_name: "Minus",         qwertz_name:"Minus",         deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "-" , shifted: "_" },
- {	index:121,  code: IC_key_equals,	 name: "Equals",        azerty_name: "Equals",        qwertz_name:"Equals",        deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "=" , shifted: "+" },
- {	index:122,  code: IC_key_lbracket,	 name: "Left Bracket",  azerty_name: "Left Bracket",  qwertz_name:"Left Bracket",  deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "[" , shifted: "{" },
- {	index:123,  code: IC_key_rbracket,	 name: "Right Bracket", azerty_name: "Right Bracket", qwertz_name:"Right Bracket", deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "]" , shifted: "}" },
- {	index:124,  code: IC_key_semi,		 name: "Semicolon",     azerty_name: "Semicolon",     qwertz_name:"Semicolon",     deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: ";" , shifted: ":" },
- {	index:125,  code: IC_key_apostrophe, name: "Apostrophe",    azerty_name: "Apostrophe",    qwertz_name:"Apostrophe",    deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_lastkey, keychar: "'" , shifted: "\"" },
- {	index:126,  code: IC_enter,          name: "Enter",			azerty_name: "Enter",         qwertz_name:"Enter",         deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_enter  },
- {	index:127,  code: IC_space,          name: "Space",			azerty_name: "Space",         qwertz_name:"Space",         deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_space  },
- {	index:128,  code: IC_key_escape,     name: "Escape",		azerty_name: "Escape",        qwertz_name:"Escape",        deviceType: ICDeviceType_keyboard, keyboardMethod: ICKeyboardMethod_keycheck, keycode: vk_escape },
- {	index:129,  code: IC_hat0_U,		 name: "Hat0 Up",       deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:130,  code: IC_hat0_D,		 name: "Hat0 Down",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:131,  code: IC_hat0_L,		 name: "Hat0 Left",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:132,  code: IC_hat0_R,	     name: "Hat0 Right",	deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:133,  code: IC_hat1_U,		 name: "Hat1 Up",       deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:134,  code: IC_hat1_D,		 name: "Hat1 Down",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:135,  code: IC_hat1_L,		 name: "Hat1 Left",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:136,  code: IC_hat1_R,	     name: "Hat1 Right",	deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:137,  code: IC_hat2_U,		 name: "Hat2 Up",       deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:138,  code: IC_hat2_D,		 name: "Hat2 Down",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:139,  code: IC_hat2_L,		 name: "Hat2 Left",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:140,  code: IC_hat2_R,	     name: "Hat2 Right",	deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:141,  code: IC_hat3_U,		 name: "Hat3 Up",       deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:142,  code: IC_hat3_D,		 name: "Hat3 Down",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:143,  code: IC_hat3_L,		 name: "Hat3 Left",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:144,  code: IC_hat3_R,	     name: "Hat3 Right",	deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:145,  code: IC_hat4_U,		 name: "Hat4 Up",       deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:146,  code: IC_hat4_D,		 name: "Hat4 Down",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:147,  code: IC_hat4_L,		 name: "Hat4 Left",     deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
- {	index:148,  code: IC_hat4_R,	     name: "Hat4 Right",	deviceType: ICDeviceType_gamepad, deviceType: ICDeviceType_gamepad, deviceCode: none },
-];
+#macro IC_MAX_SIGNAL 148
+
+////// Action pad indications.  A special category of action.
+
+/* 
+  Unlike buttons, a single signal, Axis, Hats and DPads are different.
+  
+  Actions that are for movement (usually) but may be used
+  with secondary movement (aiming a turret for example), the user may want
+  to swap Axis 0 for Axis 1, or Hat 1 for the Dpad
+   */
+
+// Directional pad.  Controllers tend to have 1 of these. LRUD
+#macro IC_dpad 200
+
+// Hats are a strange hybrid between Dpad and simply an array of 4 buttons.  LRUD usually
+// Sometimes "Hats" are the joystick itself.  Hats can also be thumb buttons.
+// Hats can also be unidirectional (up/down)
+#macro IC_hat0 300
+#macro IC_hat1 301
+#macro IC_hat2 302
+#macro IC_hat3 303
+#macro IC_hat4 304
+#macro IC_hat5 305
+#macro IC_hat6 306
+#macro IC_hat7 307
+#macro IC_hat8 308
+#macro IC_hat9 309
+
+
+// Axis sticks are usually "horizontal and vertical" 0-1, where 0.5, 0.5 would mean "up right"
+// The Classic Controller "Twist" on the Atari is only horizontal and is a special case.
+// Axis sticks can also be used to define a slider control on some specialty joysticks.
+// You can convert an Axis H/V value into an angle-of-direction with point_direction or __IC.AxisToAngle
+// Axis values can also be converted into 4-directional indicators similar to DPads and Hats
+#macro IC_axis0 400
+#macro IC_axis1 401
+#macro IC_axis2 402
+#macro IC_axis3 403
+#macro IC_axis4 404
+#macro IC_axis5 405
+#macro IC_axis6 406
+#macro IC_axis7 407
+#macro IC_axis8 408
+#macro IC_axis9 409
+
+
+/// BUTTONS
+
+#macro IC_btn0   440
+#macro IC_btn1   441
+#macro IC_btn2   442
+#macro IC_btn3   443
+#macro IC_btn4   444
+#macro IC_btn5   445
+#macro IC_btn6   446
+#macro IC_btn7   447
+#macro IC_btn8   448
+#macro IC_btn9   449
+#macro IC_btn10  450
+#macro IC_btn11  451
+#macro IC_btn12  452
+#macro IC_btn13  453
+#macro IC_btn14  454
+#macro IC_btn15  455
+#macro IC_btn16  456
+#macro IC_btn17  457
+#macro IC_btn18  458
+#macro IC_btn19  459
+#macro IC_btn20  460
+#macro IC_btn21  461
+#macro IC_btn22  462
+#macro IC_btn23  463
+#macro IC_btn24  464
+#macro IC_btn25  465
+#macro IC_btn26  466
+#macro IC_btn27  467
+#macro IC_btn28  468
+#macro IC_btn29  469
+#macro IC_btn30  470
+#macro IC_btn31  471
+#macro IC_btn32  472
+#macro IC_btn33  473
+#macro IC_btn34  474
+#macro IC_btn35  475
+#macro IC_btn36  476
+#macro IC_btn37  477
+#macro IC_btn38  478
+#macro IC_btn39  479
+
+// Arrow keys, a movement option
+#macro IC_arrows 500
+#macro IC_wasd   501
+#macro IC_numpad 502
+
 ```
 
 
