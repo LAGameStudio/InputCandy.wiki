@@ -9,7 +9,7 @@ For default settings, modify global._INPUTCANDY_DEFAULTS_ prior to invoking Init
 
 ## global._INPUTCANDY_DEFAULTS_
 
-These default settings can be overridden, however you should do so by modifying InputCandy.gml, where it "lives"; Half of the values are actually just the starting structure of InputCandy, and shouldn't be modified.  Anything above the line ``//// External and Internal interface objects`` can be changed, but most of these settings you won't need to touch.  You will probably only want to modify the ``max_players`` setting, possibly a few others.
+These default settings can be modified to change the behavior of INPUTCANDY.  You should do so by modifying InputCandy.gml, where it "lives". Half of the values are actually just the starting structure of InputCandy, and shouldn't be modified.  Anything above the line ``//// External and Internal interface objects`` can be changed, but most of these settings you won't need to touch.  You will probably only want to modify the ``max_players`` setting, possibly a few others.
 
 If you need to modify these values after initialization, these are copied to the global.INPUTCANDY object during initialization.
 
