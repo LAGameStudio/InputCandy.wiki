@@ -54,7 +54,7 @@ __IC.Action( "Help/Menu",  IC_back_select, IC_f1, IC_none );
 
 #### Per-Frame Step
 
-In a controller object, call ``__IC.Step()``
+In a controller object, call ``__IC.Step()`` once and only once per frame, per room.
 
 #### The ICUI
 
