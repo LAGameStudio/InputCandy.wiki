@@ -1,3 +1,4 @@
+### Functions
 
 |Function|Description|
 |--------|-----------|
@@ -54,7 +55,7 @@ A breakdown of the options in IC_Action_ext( n, g, gp, gpcombo, kb, kcombo, m, m
 | enabled | Generally you want this to be true.  If you set it to be false, the action will be ignored until the value is changed to true. |
 | forbid | When you set this to true it won't let the player customize this option in the ICUI. |
 
-
+## IC Codes Table
 
 Where to find IC codes?  See them in the signals array __INPUTCANDY.signals, found in [InputCandy.gml](https://github.com/LAGameStudio/InputCandy/blob/trunk/scripts/InputCandy/InputCandy.gml)
 
