@@ -59,7 +59,7 @@ A breakdown of the options in IC_Action_ext( n, g, gp, gpcombo, kb, kcombo, m, m
 
 Where to find IC codes?  See them in the signals array __INPUTCANDY.signals, found in [InputCandy.gml](https://github.com/LAGameStudio/InputCandy/blob/trunk/scripts/InputCandy/InputCandy.gml)
 
-```c++
+```python
 /*
  Button signals
  I'm from the US so it's US-based, but provides AZERTY and QWERTZ alternative names to rectify this.
