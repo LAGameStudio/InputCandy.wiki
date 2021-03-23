@@ -18,7 +18,7 @@ The controller objects, diagnostics, other rooms like the ICUI etc, can be reuse
 
 ## How to Hook InputCandy into your game
 
-#### Initialization Step, and creating your game actions
+#### Initializing InputCandy, and creating your game actions
 
 
 #### Per-Frame Step
