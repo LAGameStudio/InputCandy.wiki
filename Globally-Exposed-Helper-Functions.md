@@ -23,11 +23,11 @@ A breakdown of the options in the function IC_Action:
 | verb_string | The action's name, for later lookup when using IC_Match().  A string like "Jump" |
 | default_gamepad | The action's IC_code or an array of codes providing options for the gamepad.  For example if you want two buttons assigned to this action, you would provide ``[ IC_A, IC_B ]`` otherwise only one like ``IC_Y`` |
 | default_keyboard | The key or keys IC_code or array of codes providing options for the keyboard.  For example if you want two keys assigned to this action, you would provide ``[ IC_lshift, IC_rshift ]`` otherwise just one like ``IC_pgdn`` |
-| mouse | A mouse-related IC_code or codes.  Related to the mouse wheel or buttons. |
-| group | A string defining the name of the group that this action is a part of.  It should match exactly with other actions in the same group. |
-| is_directional | Set to true to indicate this is a directional and should accept the 4-way combination IC-codes like IC_WASD and IC_dpad |
-| requires_angle | A true false value, where true means "requires an angle" -- setting this value is just to "remind" you which actions require an angle read from them, as all directionals will have angles calculated from their movement combination. |
-| enabled | You generally want this to be true, otherwise the action will be ignored until you change the value in the master list. |
+| mouse | (optional) A mouse-related IC_code or codes.  Related to the mouse wheel or buttons. |
+| group | (optional) A string defining the name of the group that this action is a part of.  It should match exactly with other actions in the same group. |
+| is_directional | (optional) Set to true to indicate this is a directional and should accept the 4-way combination IC-codes like IC_WASD and IC_dpad |
+| requires_angle | (optional) A true false value, where true means "requires an angle" -- setting this value is just to "remind" you which actions require an angle read from them, as all directionals will have angles calculated from their movement combination. |
+| enabled | (optional) You generally want this to be true, otherwise the action will be ignored until you change the value in the master list. |
 
 ### IC_Action_ext
 
