@@ -2,6 +2,12 @@
 
 To import InputCandy, simply import the folders from Objects, Rooms, Scripts, Sounds and Sprites.  You will also want to import the font_jellee or pick your own for use with ICUI but it should match in size, and possibly the Notes.
 
+The main parts of InputCandy are:
+
+* The Library Itself InputCandy.gml script
+* SDLDB.gml and its related features
+* ICUI.gml and its related room, fonts, sprites and sounds
+
 Questions you want to ask yourself when installing InputCandy Advanced:
 
 1. Do I want to support SDL? 
@@ -25,6 +31,8 @@ The controller objects, diagnostics, other rooms like the ICUI etc, can be reuse
 
 
 #### The ICUI
+
+Covered under [[ICUI and how it works]]
 
 
 
