@@ -1,0 +1,31 @@
+## Importing InputCandy modules
+
+To import InputCandy, simply import the folders from Objects, Rooms, Scripts, Sounds and Sprites.  You will also want to import the font_jellee or pick your own for use with ICUI but it should match in size, and possibly the Notes.
+
+Questions you want to ask yourself when installing InputCandy Advanced:
+
+1. Do I want to support SDL? 
+
+I don't really recommend using the SDL extensions for InputCandy, but they are supported in the sense that it has a way to load an SDL database and it has a way to inspect and perhaps remap, by the player, for that database, but it can be dangerous to do so.  If you aren't interested in using SDL's GameController Database, there is no reason to import or call functions related to the SDLDB.gml scripts.  This will dramatically speed up game load time, since it takes a good 30 seconds or more to load the SDLDB file.
+
+2. Do I want to bother with the ICUI?
+
+I think you should seriously consider using the ICUI and styling it, rather than trying to write your own, but you are welcome to.  As long as the underlying rules are followed, you could reimplement the ICUI in your own way.  It is going to take you a while and you don't need to.  If you aren't going to be using the ICUI, then you do not need anything related to ICUI imported into your project.
+
+3. Should I use your rooms and objects as a basis for my game?
+
+The controller objects, diagnostics, other rooms like the ICUI etc, can be reused and feel free to do so.  Import them, if you wish, but they are not required, and you can use them as a guide to place the same required calls into your own game.
+
+## How to Hook InputCandy into your game
+
+#### Initialization Step, and creating your game actions
+
+
+#### Per-Frame Step
+
+
+#### The ICUI
+
+
+
+
