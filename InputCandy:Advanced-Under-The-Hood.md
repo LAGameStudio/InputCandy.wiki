@@ -14,6 +14,7 @@ InputCandy has the following concepts and assumptions in its design:
 * "Hat" is similar to a D-Pad.
 * Bindings and Actions both reference signals or directionals, but only directions when the designer allows it.
 * Use of the concept of Directionals is up to the designer.  It certainly complicates matters in the name of convenience.
+* Reading directly from signals and devices is possible, but not recommended.  Most of this has been done for game designers by correctly implementing and using Actions to describe input, rather than direct device querying.  Abstractions allowing Bindings is an offshoot of this Actions systems, permitting the player to customize their input experience.
 
 #### Optimized with Integer-based Lookups and Compares
 
