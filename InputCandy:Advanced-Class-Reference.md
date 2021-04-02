@@ -199,4 +199,5 @@ This class contains a summary of platform specific information for the active ho
 ## Main Classes
 
 - [[InputCandy:Advanced global.INPUTCANDY Reference]]
+- [[InputCandy:Advanced global.INPUTCANDY Methods Reference]]
 - [[InputCandy:Advanced Private Class Reference]]
