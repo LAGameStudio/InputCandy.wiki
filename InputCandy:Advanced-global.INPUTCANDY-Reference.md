@@ -42,6 +42,7 @@ The rest of the values are covered in the following section, as they are part of
 | mouse | A snapshot of the mouse from the current frame, collected ideally at the beginning of the frame.  You can check against this to determine mouse position and button states. It is a struct that looks like `` { x: none, y: none, left: false, middle: false, right: false, up: false, down: false }`` "up" and "down" refer to the scroll wheels. |
 | wasMouse | The previous frame's snapshot of the mouse. |
 | signals | Master collection of signals from all device types supported.  This is populated during initialization.  It contains a special table containing the IC_code values, their friendly names and other useful data.  It is indexed by IC_code values up to IC_MAX_SIGNAL, so you can iterate through this if you want. |
+| directionals | Master collection of directional signal combinations, being a combination of keys, D-Pad, axis values or a hat 4-way encoded value. |
 | previous_devices | This is not currently used.  It was originally planned to somehow detect changes to the system and use this to do matching against multiple ICSetup and ICSettings.  Because there is no good way to use this yet discovered, it is no longer used. |
 | players | The list of players and their chosen device and active ICSettings reference. |
 | settings | The list of settings (config and bindings) saved in the system that are referenced by players to activate them. |
