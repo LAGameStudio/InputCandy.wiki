@@ -28,7 +28,7 @@ Once initialized, InputCandy has a "pseudo-private" section that is called __ICI
 
 The global InputCandy object (__INPUTCANDY or just __IC) also has methods that are one level above private.  You could call these directly, but the few that are needed in the simplest implementation case have been exposed through global functions, like IC_Step() for example.  You can read more about these by reading [[Globally Exposed Helper Functions]].  There are additional methods here, described in [[InputCandy:Advanced global.INPUTCANDY Methods Reference]] that work with some of the smaller object classes found in [[InputCandy:Advanced Class Reference]].
 
-Additionally, the InputCandy object also holds the [[ICUI|ICUI and how it works]], a style-able user interface that has all of the functionality necessary for players to assign controllers, rebind input, test their rebindings and capture input to identify how their controller is interpreted by SDL.  
+Additionally, the InputCandy object also holds the [[ICUI]], a style-able user interface that has all of the functionality necessary for players to assign controllers, rebind input, test their rebindings and capture input to identify how their controller is interpreted by SDL.  
 
 
 
