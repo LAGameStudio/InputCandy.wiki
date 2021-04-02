@@ -30,9 +30,9 @@ If you need to modify these values after initialization, these are copied to the
 | settings_filename | Where player-defined settings are saved. |
 | setup_filename |  This file is saved and attempts to remember which settings go with which player and which device, and which SDL remappings are desired |
 
-The rest of the values are covered in the following section, as they are part of the global.INPUTCANDY object.  You should not modify any other values in the global._INPUTCANDY_DEFAULTS_ prototype.
+The rest of the values are covered in the following section, as they are part of the global.IC object.  You should not modify any other values in the global._INPUTCANDY_DEFAULTS_ prototype.
 
-## global.INPUTCANDY
+## global.IC
 
 | Property | Purpose / Description |
 |----------|-----------------------|
@@ -60,4 +60,4 @@ The rest of the values are covered in the following section, as they are part of
 
 You can override functions *e_controller_connected*, *e_controller_disconnected*, *e_save_file*, *e_load_file* only if you absolutely need to.  These events are triggered when a file is saved or loaded, or the controller is connected or disconnected.  Use the existing functions as templates.  Replacement functions must have the same number of default parameters and the same return format.
 
-[[InputCandy:Advanced global.INPUTCANDY Methods Reference]]
+[[InputCandy:Advanced global.IC Methods Reference]]
