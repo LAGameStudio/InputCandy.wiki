@@ -40,9 +40,19 @@ You can call these methods using ``__IC.<method-name>`` or ``__INPUTCANDY.interf
 | SignalReleased( player_number, IC_code ) | Returns true only when a signal has recently been released. Similar to the above Signal* functions |
 | SignalAnyReleased( IC_code ) | Directly checks a signal for any player, bypassing the Actions system, returning true when a signal has been released or false otherwise |
 | GetHatSignal( player_number, hat_number ) | Returns the signal struct for a hat matching the index (0...hat_count-1) as a state like ``{ up: false, down: false, left: false, right: false, not_available: false }`` ... if the hat is not on the device, then not_available will be set to true |
-| 
-
-
-
+| GetAxisSignal( player_number, axis_number ) | Returns a struct of the axis signal matching the axis number provided, as well as the values of GML's gamepad_axis_value() function for gp_axis* (left and right sticks), an AxisToAngle conversion and an AxisToHat conversion, as well as directional states and horizontal/vertical values in an object that looks like ``{ up: false, down: false, left: false, right: false, value: AXIS_NO_VALUE, angle: AXIS_NO_VALUE, H: AXIS_NO_VALUE, V: AXIS_NO_VALUE, rH: AXIS_NO_VALUE, rV: AXIS_NO_VALUE, not_available: false }`` where AXIS_NO_VALUE appears for signals if they are not available, and a true/false setting for not_available indicates that the axis is not supported or there was no attached gamepad |
+| GetStickSignal( player_number, axis_number_X, axis_number_Y ) | Returns a struct of the stick signals (similar to the axis signal above) where the H and V values contain the two axis queried.  This function is mapped to IC_stick_XY codes in other functions.  If not_available is set to true, this indicates that one or more axis were not supported or the player's associated device was none |
+| AxisToAngle( H, V ) | This function returns point_direction(0,0,H,V) therefore an indicator of the direction angle |
+| AxisToHat( H, V ) | This function returns values that map to ICGamepad_Hat_R/U/D/L or combinations, similar to the gamepad_hat_value values supported in GML. |
+| SetMaxPlayers(max_players) | A number, usually less than 14 and must be greater than 0, indicating the number of players that can choose devices in the ICUI and the number of players supported by the system.  This number should be set once per game project, and your game should be designed around this number. This value should be set right after InputCandy's Init, before the first Step is called. |
+| GetPlayers() | returns __ICI.GetActivePlayers(), a list of players that are marked as active |
+| GetPlayerIndex(player_number) | Returns player_number-1 |
+| ActivatePlayer(player_number) | Asks the question "Is this player active?" meaning that they have "pressed start" and are playing the game; Returns 1 if the player has been activated, 2 if the player doesn't exist or 3 was already active |
+| DeactivePlayer(player_number) | Deactivates the player, returning 1 if deactivated, 2 if the player doesn't exist and 3 if the player was not active when called |
+| ParseDeviceGUIDs() | This function supports SDLDB by performing a lookup to an entry in the SDLDB and is called when a device is created. |
+| DiagnosticsString( (verbose) ) | Returns a combined string based on __ICI.ICDeviceStatePrintDiagnostics() for each active device and its states, for gamepads only, and if you provide a single parameter _true_ it will use the Verbose version of the functions. |
+| DiagnosticsVibrate() | Sends a signal to all connected controllers to perform a quick single shot vibration. |
+| KeyboardMouseDiagnosticString() | Returns the keyboard and mouse states in a readable string |
+| PlayerDiagnosticString(player_number) | Returns a string version of the player state along with related gamepad device states |
 
 Note the difference between "player_number" and "player_index" -- an index is 0...X, whereas number is 1...X+1 (where X is the value for max global players).  Essentially, ``__INPUTCANDY.players[player_index] == __INPUTCANDY.players[player_number-1]``
