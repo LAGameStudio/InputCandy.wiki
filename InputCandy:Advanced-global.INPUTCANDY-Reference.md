@@ -58,4 +58,4 @@ The rest of the values are covered in the following section, as they are part of
 
 You can override functions *e_controller_connected*, *e_controller_disconnected*, *e_save_file*, *e_load_file* only if you absolutely need to.  These events are triggered when a file is saved or loaded, or the controller is connected or disconnected.  Use the existing functions as templates.  Replacement functions must have the same number of default parameters and the same return format.
 
-
+[[InputCandy:Advanced global.INPUTCANDY Methods Reference]]
