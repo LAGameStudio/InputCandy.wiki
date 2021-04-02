@@ -15,7 +15,8 @@
 
 You only need to read this if you want to know more about the deeper inner workings of InputCandy. 
 
-- [[InputCandy:Advanced Class Reference]]
-- [[InputCandy:Advanced Private Class Reference]]
+- [[InputCandy:Advanced Class Reference]] Covers all of the smaller object classes like ICSettings, ICDevice, ICBinding, ICAction etc.
+- [[InputCandy:Advanced global.INPUTCANDY Methods Reference]] Covers methods found on the __IC / __INPUTCANDY global object.
+- [[InputCandy:Advanced Private Class Reference]] Covers methods found on the __ICI pseudo-private class (lower level functions)
 
 
