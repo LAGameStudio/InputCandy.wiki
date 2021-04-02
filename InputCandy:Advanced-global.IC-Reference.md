@@ -1,6 +1,8 @@
 Everything about the global.INPUTCANDY object explained, starting with the global settings object.
 
-You can reference this object with __INPUTCANDY or __IC instead of typing out global.INPUTCANDY.  You can also define your own custom one somewhere in your game:
+You can reference this object with __INPUTCANDY or __IC instead of typing out ``global.IC``  
+
+You can also define your own custom one somewhere in your game:
 ```gml
 #macro INPUT __INPUTCANDY
 ```
