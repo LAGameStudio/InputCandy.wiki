@@ -1,4 +1,4 @@
-Everything about the global.INPUTCANDY object explained, starting with the global settings object.
+Everything about the global.IC (instance of InputCandy) object explained, starting with the global settings object.
 
 You can reference this object with __INPUTCANDY or __IC instead of typing out ``global.IC``  
 
