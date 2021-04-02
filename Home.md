@@ -13,7 +13,9 @@
 
 ## Deep Dive
 
-You only need to read this if you want to know more about the deeper inner workings of InputCandy. 
+You only need to read pages in this section if you want to know more about the deeper inner workings of InputCandy. 
+
+If you want a basic overview of what's going on inside InputCandy, you can start with [[InputCandy:Advanced Under The Hood]] which may even help people who aren't going to be using any of the private functions.
 
 - [[InputCandy:Advanced Class Reference]] Covers all of the smaller object classes like ICSettings, ICDevice, ICBinding, ICAction etc.
 - [[InputCandy:Advanced global.INPUTCANDY Methods Reference]] Covers methods found on the __IC / __INPUTCANDY global object.
