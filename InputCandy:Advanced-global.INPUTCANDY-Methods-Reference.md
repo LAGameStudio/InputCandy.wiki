@@ -59,4 +59,4 @@ You can call these methods using ``__IC.<method-name>`` or ``__INPUTCANDY.interf
 
 Note the difference between "player_number" and "player_index" -- an index is 0...X, whereas number is 1...X+1 (where X is the value for max global players).  Essentially, ``__INPUTCANDY.players[player_index] == __INPUTCANDY.players[player_number-1]``
 
-See also: [[InputCandy:Advance Private Class Reference]]
+See also: [[InputCandy:Advanced Private Class Reference]]
