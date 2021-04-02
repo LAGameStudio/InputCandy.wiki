@@ -1,5 +1,7 @@
 This page describes the methods of __INPUTCANDY created in the New_InputCandy() function.  You do not need to call New_InputCandy() directly, as it is called for you by __Private_Init_InputCandy() which is in turn called by Init_InputCandy_Advanced().   You can use this reference if you want to delve deeper into understanding InputCandy's underlying functionality.
 
+This is considered the "API" or "Interface" class, and implements the InputCandy Advanced API.
+
 A brief overview of concepts is found in [[InputCandy:Advanced Under The Hood]].
 
 You can call these methods using ``__IC.<method-name>`` or ``__INPUTCANDY.interface.<method-name>`` or ``global.INPUTCANDY.interface.<method-name>``
@@ -56,3 +58,5 @@ You can call these methods using ``__IC.<method-name>`` or ``__INPUTCANDY.interf
 | PlayerDiagnosticString(player_number) | Returns a string version of the player state along with related gamepad device states |
 
 Note the difference between "player_number" and "player_index" -- an index is 0...X, whereas number is 1...X+1 (where X is the value for max global players).  Essentially, ``__INPUTCANDY.players[player_index] == __INPUTCANDY.players[player_number-1]``
+
+See also: [[InputCandy:Advance Private Class Reference]]
